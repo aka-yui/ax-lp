@@ -27,3 +27,30 @@ document.getElementById('board').addEventListener('click', (e) => {
   render();
 });
 render();
+
+// 送信先はGoogle Apps ScriptのウェブアプリのURL
+const ENDPOINT = 'https://script.google.com/macros/s/AKfycbwLqekYC2zex80AtmAmagSNuxy31zr2V4XWE89UDL4pGCGFHuDP0nqKsM2whyvrF43L/exec';
+const form = document.getElementById('form');
+const statusBox = document.getElementById('status');
+
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const btn = form.querySelector('button');
+  btn.disabled = true;
+  btn.textContent = '送信中…';
+  statusBox.textContent = '';
+  try {
+    const res = await fetch(ENDPOINT, { method: 'POST', body: new URLSearchParams(new FormData(form)) });
+    const data = await res.json();
+    if (!data.ok) throw new Error(data.error);
+    form.reset();
+    statusBox.textContent = '送信しました。お問い合わせありがとうございます。';
+  } catch (err) {
+    statusBox.textContent = err.message === 'invalid'
+      ? 'メールアドレスなどの入力内容をご確認ください。'
+      : '送信できませんでした。入力内容は残っています。時間をおいてもう一度お試しください。';
+  } finally {
+    btn.disabled = false;
+    btn.textContent = '送信する';
+  }
+});

@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 <a class="skip" href="#main">本文へ移動</a>
@@ -112,14 +112,21 @@
 <section class="band contact" id="contact">
   <h2>まずは、ひとつの業務の話から。</h2>
   <div>
-    <p>次の3つが分かると、話が早く進みます。決まっていない項目があっても構いません。</p>
-    <ul><li>時間がかかっている業務</li><li>いま使っているAIツール</li><li>いつまでに、どうなっていたいか</li></ul>
-    <!-- 連絡先が決まったら、次の1行をリンクに差し替える -->
-    <p class="soon" id="contact-link">お問い合わせ窓口は準備中です。</p>
+    <p>困っている業務や、いま使っているAIツールを教えてください。決まっていないことがあっても構いません。</p>
+    <form id="form" method="post">
+      <label for="name">お名前<input id="name" name="name" autocomplete="name" maxlength="100" required></label>
+      <label for="company">会社名（任意）<input id="company" name="company" autocomplete="organization" maxlength="100"></label>
+      <label for="email">メールアドレス<input id="email" name="email" type="email" autocomplete="email" maxlength="200" required></label>
+      <label for="message">相談したいこと<textarea id="message" name="message" rows="6" maxlength="4000" required></textarea></label>
+      <label class="hp" aria-hidden="true">入力しないでください<input name="website" tabindex="-1" autocomplete="off"></label>
+      <button class="btn" type="submit">送信する</button>
+      <p class="privacy">入力内容は、お問い合わせへの対応にのみ使います。</p>
+      <p id="status" role="status"></p>
+    </form>
   </div>
 </section>
 </main>
 <footer class="band"><span>AX支援</span><span>個人の活動として運営しています</span></footer>
-<script src="main.js"></script>
+<script src="main.js?v=2"></script>
 </body>
 </html>
